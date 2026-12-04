@@ -6,7 +6,11 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 [![GitHub stars](https://img.shields.io/github/stars/aisseltechnologiespvtltd/key_value_table.svg?style=flat&logo=github)](https://github.com/aisseltechnologiespvtltd/key_value_table/stargazers)
 
-A modern, highly customizable Flutter table widget for **clean, perfectly aligned key-value pairs**. Designed to follow modern UI design standards (Material 3, Apple HIG, Stripe, Shopify Polaris) with automatic 2-column clean whitespace, optional separators, configurable key/value alignments, responsive stacked layouts, and granular item-level controls.
+## What is `key_value_table`?
+
+**"Format. Customize. Display. Your way."**
+
+`key_value_table` is a modern, highly customizable Flutter table widget that generates **clean, perfectly aligned key-value pairs**. Designed to follow modern UI design standards (Material 3, Apple HIG, Stripe, Shopify Polaris) with automatic 2-column clean whitespace, it offers optional separators, configurable key/value alignments, responsive stacked layouts, and granular item-level controls.
 
 ### Desktop & Web Showcase
 
@@ -32,10 +36,10 @@ A modern, highly customizable Flutter table widget for **clean, perfectly aligne
 
 - ✨ **Modern Clean Whitespace by Default:** No colons by default; renders a clean 2-column layout with consistent `horizontalGap`.
 - 📐 **Key & Value Alignment Customization:** Align keys and values independently (e.g. left-aligned keys with right-aligned values for financial receipts, or right-aligned keys with colon gutters for inspector forms).
-- 🏷️ **Granular Per-Row Control (`KeyValueItem`):** Define leading icons, trailing badges/actions, tooltips, and per-item styles or tap handlers.
-- 📱 **Responsive & Stacked Modes:** Switch between `horizontal`, `stacked` (label on top, value below), or `auto` (switches automatically on mobile breakpoints).
-- 📏 **Density Presets:** `compact` (2px), `regular` (6px), and `comfortable` (12px) padding presets.
-- 📋 **Tap-to-Copy (`copyable`):** Built-in one-tap clipboard copying with a floating SnackBar or custom callback.
+- 🏷️ **Granular Per-Row Control (`KeyValueItem`):** Define leading icons, trailing badges/actions, tooltips, and per-item styles or tap handlers to each row.
+- 📱 **Responsive & Stacked Modes:** Switch between `horizontal`, `stacked` (label on top, value below), or `auto` (switches automatically on mobile breakpoints) layouts.
+- 📏 **Density Presets:** Choose between `compact` (2px), `regular` (6px), and `comfortable` (12px) padding presets.
+- 📋 **Tap-to-Copy (`copyable`):** Built-in one-tap clipboard copying, with a floating SnackBar or custom callback.
 - ➖ **Built-in Dividers & Row Styling:** Easily enable subtle horizontal row dividers (`showDividers`) or alternating zebra striping.
 - ❓ **Null Handling:** Automatic fallback placeholder (`nullPlaceholder: '—'`) and optional empty row filtering (`hideEmptyRows: true`).
 - 🔤 **Text Selectable:** Wrap entire table in `SelectionArea` with a single flag (`isSelectable: true`).
@@ -63,7 +67,7 @@ flutter pub add key_value_table
 ## Usage Scenarios
 
 ### 1. Modern Clean Key-Value (Default)
-By default, colons are omitted and keys and values are cleanly separated by whitespace:
+By default, colons are omitted, and keys and values are cleanly separated by whitespace:
 
 ```dart
 import 'package:key_value_table/key_value_table.dart';
@@ -187,16 +191,16 @@ KeyValueTable.items(
 | `entries` | `Iterable<MapEntry<String, dynamic>>?` | `null` | Explicitly ordered key-value pairs. |
 | `items` | `List<KeyValueItem>?` | `null` | Granular list of items with per-row customizations. |
 | `separator` | `String?` | `null` | Separator text (e.g. `':'`, `'->'`). Defaults to `null` (no colon). |
-| `separatorWidget` | `Widget?` | `null` | Custom widget to use as separator (overrides `separator`). |
+| `separatorWidget` | `Widget?` | `null` | Custom widget to use as a separator (overrides `separator`). |
 | `separatorWidth` | `double` | `16.0` | Width of the separator column in 3-column mode. |
-| `horizontalGap` | `double` | `16.0` | Gap between key and value in 2-column mode (when separator is null). |
+| `horizontalGap` | `double` | `16.0` | Gap between keys and values in 2-column mode (when separator is null). |
 | `keyAlignment` | `AlignmentGeometry` | `Alignment.centerLeft` | Alignment for key cells. |
 | `valueAlignment` | `AlignmentGeometry` | `Alignment.centerLeft` | Alignment for value cells. |
 | `keyTextAlign` | `TextAlign?` | `null` | Text alignment for key labels. |
 | `valueTextAlign` | `TextAlign?` | `null` | Text alignment for value text. |
 | `keyColumnWidth` | `TableColumnWidth?` | `IntrinsicColumnWidth()` | Column sizing specification for the key column. |
 | `valueColumnWidth` | `TableColumnWidth?` | `FlexColumnWidth()` | Column sizing specification for the value column. |
-| `maxKeyWidth` | `double?` | `null` | Maximum width constraint for key column before wrapping. |
+| `maxKeyWidth` | `double?` | `null` | Maximum width constraint for the key column before text wrapping. |
 | `valueBuilder` | `KeyValueWidgetBuilder?` | `null` | Custom builder for rendering value widgets dynamically by key. |
 | `keyStyle` | `TextStyle?` | `FontWeight.w600` | Text style for key labels. |
 | `valueStyle` | `TextStyle?` | `null` | Text style for values (defaults to `bodyMedium`). |
@@ -211,14 +215,14 @@ KeyValueTable.items(
 | `dividerColor` | `Color?` | `null` | Custom color for row dividers. |
 | `dividerThickness` | `double` | `1.0` | Thickness of row dividers. |
 | `copyable` | `bool` | `false` | Whether tapping rows copies value to clipboard. |
-| `onCopy` | `KeyValueRowCallback?` | `null` | Custom callback invoked when value is copied. |
-| `isSelectable` | `bool` | `false` | Wraps table in Flutter `SelectionArea`. |
-| `nullPlaceholder` | `String` | `'—'` | Text rendered when value is null. |
+| `onCopy` | `KeyValueRowCallback?` | `null` | Custom callback invoked when a value is copied. |
+| `isSelectable` | `bool` | `false` | Wraps the table in Flutter `SelectionArea`. |
+| `nullPlaceholder` | `String` | `'—'` | Text rendered when a value is null. |
 | `hideEmptyRows` | `bool` | `false` | When true, hides rows whose values are null or empty. |
 | `rowColor` | `Color?` | `null` | Background color for all rows. |
 | `alternateRowColor` | `Color?` | `null` | Background color for odd rows (zebra striping). |
-| `onRowTap` | `KeyValueRowCallback?` | `null` | Callback when a row is tapped. |
-| `onRowLongPress` | `KeyValueRowCallback?` | `null` | Callback when a row is long-pressed. |
+| `onRowTap` | `KeyValueRowCallback?` | `null` | Callback invoked when a row is tapped. |
+| `onRowLongPress` | `KeyValueRowCallback?` | `null` | Callback invoked when a row is long-pressed. |
 
 ### `KeyValueItem` Properties
 
@@ -226,13 +230,13 @@ KeyValueTable.items(
 |---|---|---|---|
 | `key` | `String` | *(required)* | The key label text. |
 | `value` | `dynamic` | *(required)* | Value to display (`String`, number, boolean, or any `Widget`). |
-| `leading` | `Widget?` | `null` | Optional widget displayed before the key label (e.g. icon). |
-| `trailing` | `Widget?` | `null` | Optional widget displayed after the value (e.g. status badge). |
-| `tooltip` | `String?` | `null` | Explanatory tooltip message shown with an info icon next to key. |
-| `keyStyle` | `TextStyle?` | `null` | Row-level custom text style for key label. |
-| `valueStyle` | `TextStyle?` | `null` | Row-level custom text style for value. |
-| `keyAlignment` | `AlignmentGeometry?` | `null` | Row-level alignment for key cell. |
-| `valueAlignment` | `AlignmentGeometry?` | `null` | Row-level alignment for value cell. |
+| `leading` | `Widget?` | `null` | Optional widget displayed before the key label (e.g. an icon). |
+| `trailing` | `Widget?` | `null` | Optional widget displayed after the value (e.g. a status badge). |
+| `tooltip` | `String?` | `null` | Explanatory tooltip message shown with an info icon next to the key. |
+| `keyStyle` | `TextStyle?` | `null` | Row-level custom text style for the key label. |
+| `valueStyle` | `TextStyle?` | `null` | Row-level custom text style for the value. |
+| `keyAlignment` | `AlignmentGeometry?` | `null` | Row-level alignment for the key cell. |
+| `valueAlignment` | `AlignmentGeometry?` | `null` | Row-level alignment for the value cell. |
 | `onTap` | `KeyValueRowCallback?` | `null` | Callback when this specific row is tapped. |
 | `onLongPress` | `KeyValueRowCallback?` | `null` | Callback when this specific row is long-pressed. |
 | `copyable` | `bool?` | `null` | Whether this specific row allows tap-to-copy. |
@@ -241,7 +245,7 @@ KeyValueTable.items(
 
 ## Running the Example Showcase App
 
-The repository includes a comprehensive, interactive showcase app under [`example/`](example/) demonstrating all 6 scenarios with real-time **Light/Dark theme toggling** and responsive grid layouts.
+The repository includes a comprehensive, interactive showcase app under [`example/`](example/), demonstrating all 6 scenarios with real-time **Light/Dark theme toggling** and responsive grid layouts.
 
 To run it locally:
 
